@@ -1,0 +1,15 @@
+{
+  "name": "storybook-hmr-proxy-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006 --no-open",
+    "proxy": "node proxy.mjs",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "@storybook/html-vite": "^11.0.0",
+    "storybook": "^11.0.0",
+    "vite": "^8.4.1"
+  }
+}
