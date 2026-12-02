@@ -16,7 +16,11 @@ const client = await new Promise((resolve, reject) => {
     .on('error', reject);
 });
 
-const line = client.match(/^const hmrPort = .*$/m)?.[0] ?? '(hmrPort not found)';
+const line = client.match(/^const hmrPort = (\d+|null);$/m)?.[0];
+if (!line) {
+  console.log('FAIL: no `const hmrPort = <number|null>;` line in /@vite/client');
+  process.exit(2);
+}
 const hmrPort = Number(line.match(/= (\d+)/)?.[1]) || PROXY_PORT; // null -> page's own port
 console.log(`Page:     https://${HOST}:${PROXY_PORT}`);
 console.log(`Client:   ${line}`);
